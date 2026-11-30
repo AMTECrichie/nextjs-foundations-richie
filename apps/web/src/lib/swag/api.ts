@@ -225,6 +225,20 @@ export async function searchProducts(
   return result.products;
 }
 
+export async function getDefaultProducts(
+  category?: string
+): Promise<Product[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("products", "products:default");
+
+  const result = await listProducts({
+    limit: 12,
+    category,
+  });
+  return result.products;
+}
+
 export async function createCart(): Promise<CartWithProducts> {
   const { response, body } = await swagFetch("/cart/create", {
     method: "POST",
