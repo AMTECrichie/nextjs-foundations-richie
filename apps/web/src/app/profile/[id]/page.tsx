@@ -64,19 +64,26 @@ async function ProfileContent({ id }: { id: string }) {
   );
 }
 
-export default async function ProfilePage({
+async function ProfileFromParams({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  return <ProfileContent id={id} />;
+}
 
+export default function ProfilePage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   return (
     <main className="mx-auto max-w-2xl p-8">
       <Suspense
         fallback={<div className="animate-pulse">Loading profile...</div>}
       >
-        <ProfileContent id={id} />
+        <ProfileFromParams params={params} />
       </Suspense>
     </main>
   );
