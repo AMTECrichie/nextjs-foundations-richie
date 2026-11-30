@@ -1,10 +1,34 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 
 import "./globals.css";
 
+const siteName = "Vercel Swag Store";
+const description =
+  "Shop official Vercel swag. Featured products, live stock, and a cart that stays with your browser session.";
+
 export const metadata: Metadata = {
-  title: process.env.NEXT_PUBLIC_APP_NAME || "Vercel Academy Foundation - Web",
-  description: "VAF Web",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+  ),
+  title: {
+    default: siteName,
+    template: `%s · ${siteName}`,
+  },
+  description,
+  generator: "vswag-cert-v3",
+  openGraph: {
+    title: siteName,
+    description,
+    siteName,
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#171719",
 };
 
 export default function RootLayout({
@@ -16,8 +40,10 @@ export default function RootLayout({
 
   return (
     <html lang="en">
-      <body className="container mx-auto px-4 py-8">
+      <body className="flex min-h-screen flex-col bg-background text-foreground">
+        <SiteHeader />
         {children}
+        <SiteFooter />
         {/* TODO: Replace this hand-rolled integration in Section 4 Lesson 3. */}
         {gaId ? (
           <>
