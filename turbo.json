@@ -5,7 +5,15 @@
     "build": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "outputs": [".next/**", "!.next/cache/**"]
+      "outputs": [".next/**", "!.next/cache/**"],
+      "env": [
+        "INTERNAL_CONFIG",
+        "NEXT_PUBLIC_APP_NAME",
+        "NEXT_PUBLIC_GA_ID",
+        "NEXT_PUBLIC_SITE_URL",
+        "SWAG_API_BASE_URL",
+        "SWAG_API_PROTECTION_BYPASS"
+      ]
     },
     "check-types": {
       "dependsOn": ["^check-types"]
