@@ -12,7 +12,9 @@ export async function PromoBanner() {
       className="mt-10 rounded-2xl bg-foreground px-5 py-5 text-background md:px-8"
     >
       <p className="font-medium text-xs uppercase tracking-[0.16em] opacity-70">
-        {promotion.discountPercent}% off
+        {promotion.discountPercent > 0
+          ? `${promotion.discountPercent}% off`
+          : "Current offer"}
       </p>
       <h2 className="mt-1 font-semibold text-2xl tracking-tight">
         {promotion.title}
