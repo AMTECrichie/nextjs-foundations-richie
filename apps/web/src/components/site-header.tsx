@@ -1,4 +1,8 @@
 import Link from "next/link";
+import { Suspense } from "react";
+
+import { CartLink } from "@/components/cart-link";
+import { readCart } from "@/lib/swag/session";
 
 function Logo() {
   return (
@@ -12,6 +16,11 @@ function Logo() {
       <path d="M37.5274 0L75.0548 65H0L37.5274 0Z" />
     </svg>
   );
+}
+
+async function CartBadge() {
+  const cart = await readCart();
+  return <CartLink count={cart?.totalItems ?? 0} />;
 }
 
 export function SiteHeader() {
@@ -32,6 +41,9 @@ export function SiteHeader() {
           <Link className="hover:underline" href="/search">
             Search
           </Link>
+          <Suspense fallback={<CartLink count={0} />}>
+            <CartBadge />
+          </Suspense>
         </nav>
       </div>
     </header>

@@ -235,8 +235,12 @@ export async function createCart(): Promise<CartWithProducts> {
   }
 
   const cart = readData<CartWithProducts>(body, "Could not create a cart");
-  const headerToken = response.headers.get("x-cart-token");
-  return headerToken ? { ...cart, token: headerToken } : cart;
+  const token = response.headers.get("x-cart-token") || cart.token;
+  if (!token) {
+    throw new Error("Cart token was missing from the response");
+  }
+
+  return { ...cart, token };
 }
 
 export async function getCart(token: string): Promise<CartWithProducts | null> {
